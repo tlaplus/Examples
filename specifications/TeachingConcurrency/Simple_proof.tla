@@ -8,7 +8,10 @@ EXTENDS Simple
 THEOREM TypeCorrect == Spec => []TypeOK
 <1> USE NAssump DEF Inv, TypeOK, ProcSet
 <1>1. Init => Inv
-  BY DEF Init
+  <2>1. 0 \in ProcSet
+    BY SMT
+  <2>2. QED
+    BY <2>1 DEF Init
 <1>2. Inv /\ [Next]_vars => Inv'
   BY DEF Next, a, b, vars, Terminating, proc
 <1>3. Inv => TypeOK
@@ -18,7 +21,10 @@ THEOREM TypeCorrect == Spec => []TypeOK
 THEOREM InvInvariant == Spec => []Inv
 <1> USE NAssump DEF Inv, TypeOK, ProcSet
 <1>1. Init => Inv
-  BY DEF Init
+  <2>1. 0 \in ProcSet
+    BY SMT
+  <2>2. QED
+    BY <2>1 DEF Init
 <1>2. Inv /\ [Next]_vars => Inv'
   BY DEF Next, a, b, vars, Terminating, proc
 <1>. QED  BY <1>1, <1>2, PTL DEF Spec

@@ -126,7 +126,10 @@ Inv ==  /\ TypeOK
 THEOREM Correctness == Spec => []PCorrect
 <1> USE NAssump
 <1>1. Init => Inv
-  BY DEF Init, Inv, TypeOK, ProcSet 
+  <2>1. 0 \in ProcSet
+    BY SMT DEF ProcSet
+  <2>2. QED
+    BY <2>1 DEF Init, Inv, TypeOK, ProcSet
 <1>2. Inv /\ [Next]_vars => Inv'
   <2> SUFFICES ASSUME Inv,
                       [Next]_vars
@@ -162,8 +165,11 @@ THEOREM Correctness == Spec => []PCorrect
 (***************************************************************************)
 THEOREM Correctness2 == Spec => []PCorrect
 <1>. USE NAssump DEF Inv, TypeOK, ProcSet
-<1>1. Init => Inv 
-  BY DEF Init
+<1>1. Init => Inv
+  <2>1. 0 \in ProcSet
+    BY SMT
+  <2>2. QED
+    BY <2>1 DEF Init
 <1>2. Inv /\ [Next]_vars => Inv'
   BY DEF Next, a, b, vars, Terminating, proc
 <1>3. Inv => PCorrect 
