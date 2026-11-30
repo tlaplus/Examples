@@ -22,7 +22,15 @@ THEOREM Safe == Spec => []Safety
 
 THEOREM Spec => Monotonicity
 <1>1. TypeOK /\ [Next]_vars => [Monotonic]_vars
-  BY DEF TypeOK, Safety, Next, Increment, Gossip, vars, Monotonic
+  <2>. SUFFICES ASSUME TypeOK, Next PROVE Monotonic
+    BY DEF vars
+  <2>1. ASSUME NEW n \in Node, Increment(n)
+        PROVE Monotonic
+    BY <2>1, SMT DEF TypeOK, Increment, Monotonic
+  <2>2. ASSUME NEW n \in Node, NEW o \in Node, Gossip(n,o)
+        PROVE Monotonic
+    BY <2>2, SMT DEF TypeOK, Gossip, Monotonic
+  <2>. QED BY <2>1, <2>2 DEF Next
 <1>. QED  BY <1>1, TypeCorrect, PTL DEF Spec, Monotonicity, vars
 -----------------------------------------------------------------------------
 (***************************************************************************)
