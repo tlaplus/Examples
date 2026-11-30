@@ -146,9 +146,9 @@ LEMMA Round1 ==
 <1>1. \A n \in Nat : R(n)
   <2>1. R(0)
     BY PTL
-  <2>2. ASSUME NEW n \in Nat PROVE R(n) => R(n+1)
+  <2>2. ASSUME NEW n, n \in Nat PROVE R(n) => R(n+1)
     <3>. DEFINE Pn == P(n)  Pn1 == P(n+1)
-    <3>. USE DEF TypeOK, Node, Color, terminated 
+    <3>. USE <2>2 DEF TypeOK, Node, Color, terminated
     <3>1. TypeOK /\ Pn1 /\ [Next]_vars => Pn1' \/ Pn'
       BY DEF Next, vars, System, Environment, InitiateProbe, PassToken, Deactivate, SendMsg
     <3>2. TypeOK /\ Pn1 /\ <<System>>_vars => Pn'
@@ -179,8 +179,8 @@ LEMMA Round2 == TSpec => (terminated /\ tpos = 0
 <1>1. \A n \in Nat : R(n)
   <2>1. R(0)
     BY PTL
-  <2>2. ASSUME NEW n \in Nat PROVE R(n) => R(n+1)
-    <3>. USE DEF TypeOK, Node, terminated
+  <2>2. ASSUME NEW n, n \in Nat PROVE R(n) => R(n+1)
+    <3>. USE <2>2 DEF TypeOK, Node, terminated
     <3>1. TypeOK /\ P(n+1) /\ [Next]_vars => P(n+1)' \/ P(n)'
       BY DEF Next, vars, System, Environment, InitiateProbe, 
              PassToken, Deactivate, SendMsg
@@ -224,8 +224,8 @@ LEMMA Round3 == TSpec => (terminated /\ tpos = 0 /\ allWhite
 <1>1. \A n \in Nat : R(n)
   <2>1. R(0)
     BY PTL
-  <2>2. ASSUME NEW n \in Nat PROVE R(n) => R(n+1)
-    <3>. USE DEF TypeOK, Node, terminated, allWhite
+  <2>2. ASSUME NEW n, n \in Nat PROVE R(n) => R(n+1)
+    <3>. USE <2>2 DEF TypeOK, Node, terminated, allWhite
     <3>1. TypeOK /\ P(n+1) /\ [Next]_vars => P(n+1)' \/ P(n)'
       BY DEF Next, vars, System, Environment, InitiateProbe, 
              PassToken, Deactivate, SendMsg

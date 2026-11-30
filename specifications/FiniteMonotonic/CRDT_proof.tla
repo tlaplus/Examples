@@ -254,12 +254,13 @@ THEOREM OGLiveness == OGSpec => <>(\A n, o \in Node : counter[n] = counter[o])
 <1>. DEFINE Q == \A n, o \in Node : counter[n] = counter[o]
             P(m) == Measure = m
             L(m) == [](P(m) => <>Q)
-<1>1. ASSUME NEW m \in Nat,
+<1>1. ASSUME NEW m, m \in Nat,
              \* must explicitly "box" the following assumption,
              \* otherwise PTL reasoning fails below.
              [](\A k \in 0 .. (m-1) : OGSpec => L(k))
       PROVE  [](OGSpec => L(m))
   <2>. DEFINE OGNext == \E n, o \in Node : Gossip(n,o)
+  <2>. USE <1>1
   <2>1. CASE m = 0
     <3>1. TypeOK /\ Safety /\ P(m) => Q
       BY <2>1, MeasureIsZero DEF TypeOK
@@ -298,7 +299,7 @@ THEOREM OGLiveness == OGSpec => <>(\A n, o \in Node : counter[n] = counter[o])
         <5>2. OGSpec /\ [][~OGNext]_vars /\ P(m) => \E u,v \in Node : C(u,v)
           BY <5>1, PTL DEF OGSpec
         <5>3. OGSpec /\ [][~OGNext]_vars => \A u,v \in Node : C(u,v) => []C(u,v)
-          <6>. SUFFICES ASSUME NEW u \in Node, NEW v \in Node
+          <6>. SUFFICES ASSUME NEW u, NEW v, u \in Node, v \in Node
                         PROVE  C(u,v) /\ [][OGNext]_vars /\ [][~OGNext]_vars => []C(u,v)
             BY DEF OGSpec
           <6>. C(u,v) /\ [OGNext]_vars /\ [~OGNext]_vars => C(u,v)'
@@ -308,7 +309,7 @@ THEOREM OGLiveness == OGSpec => <>(\A n, o \in Node : counter[n] = counter[o])
       <4>2. OGSpec /\ [](\E k \in 0 .. m : P(k)) /\ (\E u,v \in Node : []C(u,v))
             => <> \E k \in 0 .. (m-1) : P(k)
         <5>. SUFFICES 
-               ASSUME NEW u \in Node, NEW v \in Node
+               ASSUME NEW u, NEW v, u \in Node, v \in Node
                PROVE  OGSpec /\ [](\E k \in 0 .. m : P(k)) /\ []C(u,v)
                       => <> \E k \in 0 .. (m-1) : P(k)
           OBVIOUS
