@@ -324,7 +324,7 @@ THEOREM Spec => []MutualExclusion
   <2>1. ASSUME NEW self \in Procs,
                ncs(self)
         PROVE  IInv'
-    BY <2>1 DEF ncs, IInv
+    BY <2>1, SMTT(10), Zenon, Isa DEF ncs, IInv
   <2>2. ASSUME NEW self \in Procs,
                e1(self)
         PROVE  IInv'
@@ -478,7 +478,7 @@ THEOREM Spec => []MutualExclusion
       BY <3>1 DEF IInv
     <3>2. CASE /\ num' = [num EXCEPT ![self] = 0]
                /\ pc' = [pc EXCEPT ![self] = "ncs"]
-      BY <3>2 DEF IInv
+      BY <3>2, SMTT(10), Zenon, Isa DEF IInv
     <3>. QED  BY <3>1, <3>2, <2>9 DEF exit
   <2>10. CASE UNCHANGED vars
     BY <2>10 DEF vars, IInv

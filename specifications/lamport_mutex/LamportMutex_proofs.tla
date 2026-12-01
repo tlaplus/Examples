@@ -54,12 +54,28 @@ LEMMA TypeCorrect == Spec => []TypeOK
     <3>2. m \in Message
       BY <3>1
     <3>3. m \in {ReqMessage(cc) : cc \in Clock}
-      BY <3>1, <3>2 DEF Message, AckMessage, RelMessage
+      BY <3>1, <3>2, Isa DEF Message, AckMessage, RelMessage
     <3>4. /\ clock' \in [Proc -> Clock]
           /\ req' \in [Proc -> [Proc -> Nat]]
-      BY <3>1, <3>3 DEF ReqMessage
+      <4>1. c \in Clock
+        BY <3>3 DEF ReqMessage
+      <4>2. clock[p] \in Clock
+        OBVIOUS
+      <4>3. (IF c > clock[p] THEN c + 1 ELSE clock[p] + 1) \in Clock
+        BY ONLY <4>1, <4>2 DEF Clock
+      <4>4. clock' \in [Proc -> Clock]
+        BY <3>1, <4>3, Zenon
+      <4>5. req' \in [Proc -> [Proc -> Nat]]
+        BY <3>1, <4>1, Zenon
+      <4>. QED  BY <4>4, <4>5
     <3>5. network' \in [Proc -> [Proc -> Seq(Message)]]
-      BY <3>1 DEF Message
+      <4>1. Tail(network[q][p]) \in Seq(Message)
+        BY <3>1, HeadTailProperties
+      <4>2. AckMessage \in Message
+        BY DEF Message
+      <4>3. Append(network[p][q], AckMessage) \in Seq(Message)
+        BY <4>2, AppendProperties
+      <4>. QED  BY <3>1, <4>1, <4>3, Zenon
     <3>6. /\ ack' \in [Proc -> SUBSET Proc]
           /\ crit' \in SUBSET Proc
       BY <3>1
@@ -73,7 +89,11 @@ LEMMA TypeCorrect == Spec => []TypeOK
           /\ network' = [network EXCEPT ![q][p] = Tail(@)]
           /\ UNCHANGED <<clock, req, crit>>
       BY <2>5 DEF ReceiveAck
-    <3>. QED  BY <3>1
+    <3>2. Tail(network[q][p]) \in Seq(Message)
+      BY <3>1, HeadTailProperties, Zenon
+    <3>3. ack[p] \union {q} \in SUBSET Proc
+      BY Zenon
+    <3>. QED  BY <3>1, <3>2, <3>3, Zenon
   <2>6. ASSUME NEW p \in Proc,
                NEW q \in Proc \ {p},
                ReceiveRelease(p,q)
