@@ -33,7 +33,33 @@ THEOREM Invariant1 == Spec => []Inv1
     BY <2>1 DEF SendMsg, OutEdges
   <2>2. ASSUME NEW p \in Procs, RcvAck(p)
         PROVE  Inv1'
-    BY <2>2 DEF RcvAck, OutEdges
+    <3>1. PICK e \in OutEdges(p) :
+                /\ acks[e] > 0
+                /\ acks' = [acks EXCEPT ![e] = @ - 1]
+                /\ sentUnacked' = [sentUnacked EXCEPT ![e] = @ - 1]
+                /\ UNCHANGED <<active, msgs, rcvdUnacked, upEdge>>
+      BY <2>2 DEF RcvAck
+    <3>2. /\ e \in Edges
+          /\ rcvdUnacked[e] \in Nat
+          /\ acks[e] \in Nat
+          /\ msgs[e] \in Nat
+          /\ sentUnacked[e] = rcvdUnacked[e] + acks[e] + msgs[e]
+      BY <3>1 DEF OutEdges
+    <3>3. sentUnacked[e] > 0
+      BY <3>1, <3>2
+    <3>4. TypeOK'
+      BY <3>1, <3>2, <3>3
+    <3>5. CountersConsistent'
+      <4>1. SUFFICES ASSUME NEW d \in Edges
+                    PROVE sentUnacked'[d] = rcvdUnacked'[d] + acks'[d] + msgs'[d]
+        BY DEF CountersConsistent
+      <4>2. CASE d = e
+        BY <3>1, <3>2, <4>2
+      <4>3. CASE d # e
+        BY <3>1, <4>3
+      <4>. QED BY <4>2, <4>3
+    <3>. QED
+      BY <3>4, <3>5
   <2>3. ASSUME NEW p \in Procs, SendAck(p)
         PROVE  Inv1'
     BY <2>3 DEF SendAck, InEdges, neutral
@@ -205,7 +231,12 @@ THEOREM TreeInvariant == Spec => []TreeInv
         <5>3. sentUnacked[u] = rcvdUnacked[u] + acks[u] + msgs[u] 
           BY <5>2 DEF CountersConsistent, InEdges
         <5>4. sentUnacked[u] # 0
-          BY <5>2, <5>3 DEF InEdges
+          <6>1. /\ rcvdUnacked[u] \in Nat
+                /\ acks[u] \in Nat
+                /\ msgs[u] \in Nat
+            BY <5>2 DEF InEdges
+          <6>. QED
+            BY <5>2, <5>3, <6>1
         <5>. QED  BY <3>1, <3>4, <5>4 DEF neutral
       <4>5. /\ e \in E
             /\ e[2] = p

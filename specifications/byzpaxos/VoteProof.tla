@@ -800,7 +800,14 @@ THEOREM InductiveInvariance == VInv /\ [Next]_vars => VInv'
         <5>4. ASSUME NEW dd \in (cc+1)..(e-1), NEW ax \in Q,
                      ~ DidNotVoteIn(ax, dd)'
               PROVE  FALSE
-          BY <5>2, <5>1, <5>4 DEF DidNotVoteIn
+          <6>1. dd \in 0..(e-1)
+            BY <5>4
+          <6>2. DidNotVoteIn(ax, dd)
+            BY <5>2, <5>4
+          <6>3. PICK z \in Value : VotedFor(ax, dd, z)'
+            BY <5>4 DEF DidNotVoteIn
+          <6>4. QED
+            BY <5>1, <5>4, <6>1, <6>2, <6>3 DEF DidNotVoteIn
         <5>5. QED
           BY <5>3, <5>4
       <4>4.  \/ e = 0
@@ -1083,7 +1090,18 @@ THEOREM VT4 == TypeOK /\ VInv2 /\ VInv3  =>
     <3>3. /\ c \in 0 .. (b-1)
           /\ \E a \in Q : ~DidNotVoteIn(a,c)
           /\ \A d \in (c+1)..(b-1), a \in Q : DidNotVoteIn(a, d)
-      BY <3>2, SMTT(30)
+      <4>1. /\ c \in 0..(b-1)
+            /\ \E a \in Q : ~DidNotVoteIn(a, c)
+        BY <3>2 DEF S
+      <4>2. ASSUME NEW d \in (c+1)..(b-1), NEW a \in Q,
+                   ~DidNotVoteIn(a, d)
+            PROVE FALSE
+        <5>1. d \in S
+          BY <4>1, <4>2 DEF S
+        <5>2. QED
+          BY <3>2, <4>1, <4>2, <5>1
+      <4>3. QED
+        BY <4>1, <4>2
     <3>. QED
       BY <3>3
   <2>4. PICK a0 \in Q, v \in Value : VotedFor(a0, c, v)
