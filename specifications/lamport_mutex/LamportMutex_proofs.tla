@@ -221,7 +221,9 @@ LEMMA PrecedesInTail ==
         /\ j-1 \in 1 .. Len(Tail(s))
         /\ Tail(s)[j-1].type = mt2
     BY <1>2
-  <2>. QED  BY <2>1 DEF Precedes
+  <2>2. i-1 < j-1
+    BY <2>1 DEF Precedes
+  <2>. QED BY <2>2
 <1>. QED  BY <1>1, <1>2
 
 -----------------------------------------------------------------------------

@@ -325,7 +325,7 @@ THEOREM TypeCorrect == Spec => []TypeOK
     BY <2>5 DEF TypeOK, e4
   <2>6. ASSUME NEW self \in Procs, w1(self)
         PROVE  TypeOK'
-    BY <2>6 DEF TypeOK, w1
+    BY <2>6, Auto DEF TypeOK, w1
   <2>7. ASSUME NEW self \in Procs, w2(self)
         PROVE  TypeOK'
     BY <2>7 DEF TypeOK, w2
@@ -437,7 +437,13 @@ THEOREM Spec => []MutualExclusion
                /\ unchecked' = [unchecked EXCEPT ![self] = Procs \ {self}]
                /\ max' = [max EXCEPT ![self] = 0]
                /\ pc' = [pc EXCEPT ![self] = "e2"]
-      BY <3>2 DEF IInv
+      <4>. SUFFICES ASSUME NEW q \in Procs, IInv!(q) PROVE IInv!(q)'
+        BY DEF IInv
+      <4>1. CASE q = self
+        BY <3>2, <4>1 DEF IInv
+      <4>2. CASE q # self
+        BY <3>2, <4>2 DEF IInv
+      <4>. QED BY <4>1, <4>2
     <3>. QED  BY <3>1, <3>2, <2>2 DEF e1
   <2>3. ASSUME NEW self \in Procs,
                e2(self)
@@ -451,7 +457,13 @@ THEOREM Spec => []MutualExclusion
                  max' = [max EXCEPT ![self] = num[i]],
                  pc' = [pc EXCEPT ![self] = "e2"]
           PROVE  IInv'
-      BY <3>1 DEF IInv
+      <4>. SUFFICES ASSUME NEW q \in Procs, IInv!(q) PROVE IInv!(q)'
+        BY DEF IInv
+      <4>1. CASE q = self
+        BY <3>1, <4>1 DEF IInv
+      <4>2. CASE q # self
+        BY <3>1, <4>2 DEF IInv
+      <4>. QED BY <4>1, <4>2
     <3>2. ASSUME NEW  i \in unchecked[self],
                  unchecked' = [unchecked EXCEPT ![self] = unchecked[self] \ {i}],
                  ~(num[i] > max[self]),
@@ -488,7 +500,39 @@ THEOREM Spec => []MutualExclusion
       BY <3>1 DEF IInv
     <3>2. CASE /\ num' = [num EXCEPT ![self] = max[self] + 1]
                /\ pc' = [pc EXCEPT ![self] = "e4"]
-      BY <3>2 DEF IInv
+      <4>. SUFFICES ASSUME NEW q \in Procs, IInv!(q) PROVE IInv!(q)'
+        BY DEF IInv
+      <4>1. CASE q = self
+        BY <3>2, <4>1 DEF IInv
+      <4>2. CASE q # self
+        <5>1. IInv!(q)!1'
+          BY <3>2, <4>2 DEF IInv
+        <5>2. IInv!(q)!2'
+          BY <3>2, <4>2 DEF IInv
+        <5>3. IInv!(q)!3'
+          BY <3>2, <4>2 DEF IInv
+        <5>4. IInv!(q)!4'
+          BY <3>2, <4>2 DEF IInv
+        <5>5. IInv!(q)!5'
+          BY <3>2, <4>2 DEF IInv
+        <5>6. IInv!(q)!6'
+          <6>. SUFFICES ASSUME pc[q] \in {"w1", "w2"},
+                              NEW j \in (Procs \ unchecked[q]) \ {q}
+                       PROVE Before(q,j)'
+            BY <3>2, <4>2 DEF IInv
+          <6>1. CASE j = self
+            BY <3>2, <4>2, <6>1 DEF IInv
+          <6>2. CASE j # self
+            BY <3>2, <4>2, <6>2 DEF IInv
+          <6>. QED BY <6>1, <6>2
+        <5>7. IInv!(q)!7'
+          BY <3>2, <4>2 DEF IInv
+        <5>8. IInv!(q)!8'
+          BY <3>2, <4>2 DEF IInv
+        <5>9. IInv!(q)!9'
+          BY <3>2, <4>2 DEF IInv
+        <5>. QED BY <5>1, <5>2, <5>3, <5>4, <5>5, <5>6, <5>7, <5>8, <5>9 DEF IInv
+      <4>. QED BY <4>1, <4>2
     <3>. QED  BY <3>1, <3>2, <2>4 DEF e3
   <2>5. ASSUME NEW self \in Procs,
                e4(self)
