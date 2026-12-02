@@ -1172,7 +1172,7 @@ LiveSpec == Spec /\ LiveAssumption
 (* of module Consensus under our refinement mapping.                       *)
 (***************************************************************************)
 THEOREM Liveness == LiveSpec => C!LiveSpec
-<1> SUFFICES ASSUME NEW Q \in Quorum, NEW b \in Ballot
+<1> SUFFICES ASSUME NEW Q, NEW b, Q \in Quorum, b \in Ballot
              PROVE  Spec /\ LiveAssumption!(Q, b) => C!LiveSpec
   BY Isa DEF LiveSpec, LiveAssumption
 
@@ -1257,9 +1257,10 @@ THEOREM Liveness == LiveSpec => C!LiveSpec
     <3>3. I(Q)
       BY <1>a, <3>1, <3>2, FS_Induction, IsaM("blast")
     <3>. QED  BY <3>3 DEF I
-  <2>1. SUFFICES ASSUME NEW self \in Q
+  <2>1. SUFFICES ASSUME NEW self, self \in Q
                  PROVE  Spec /\ LiveAssumption!(Q, b) => <>[]MB(self)
     BY <2>0, Isa
+  <2> USE <2>1
   <2> DEFINE P ==  LInv1 /\ ~(maxBal[self] = b)
              QQ == LInv1 /\ (maxBal[self] = b)
              A == BallotAction(self, b)
@@ -1335,9 +1336,10 @@ THEOREM Liveness == LiveSpec => C!LiveSpec
     <3>3. QED
       BY <3>2 DEF chosen, ChosenIn
   <2>3. Spec /\ LiveAssumption!(Q, b) => (\A self \in Q : <>[]Voted(self))
-    <3>1. SUFFICES ASSUME NEW self \in Q
+    <3>1. SUFFICES ASSUME NEW self, self \in Q
                    PROVE  Spec /\ LiveAssumption!(Q, b) => <>[]Voted(self)
     BY Isa
+    <3> USE <3>1
     <3>2. Spec /\ LiveAssumption!(Q, b) => <>Voted(self)
       <4>2. [][LNext]_vars /\ WF_vars(BallotAction(self, b))
                => ((LInv2 /\ ~Voted(self)) ~> LInv2 /\ Voted(self))

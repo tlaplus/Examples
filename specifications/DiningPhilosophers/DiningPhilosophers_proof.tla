@@ -429,7 +429,7 @@ EatingFrees(f, q) == HeldEat(f, q) ~> (f \in forks)
 HungryFrees(f, q) == (Hungry(q) /\ f = LowFork(q)) ~> (f \in forks)
 
 LEMMA IdleHungry ==
-    ASSUME NEW q \in P
+    ASSUME NEW q, q \in P
     PROVE  Spec /\ FreeIO(LowFork(q)) => IdleToHungry(q)
 <1>1. Inv /\ Idle(q) /\ [Next]_vars => Idle(q)' \/ Hungry(q)'
   <2>. SUFFICES ASSUME Inv, Idle(q), [Next]_vars PROVE Idle(q)' \/ Hungry(q)'
@@ -450,7 +450,7 @@ LEMMA IdleHungry ==
   BY <1>1, <1>2, <1>3, <1>4, InvSpec, SpecNext, PTL DEF FreeIO, IdleToHungry
 
 LEMMA HungryEat ==
-    ASSUME NEW q \in P
+    ASSUME NEW q, q \in P
     PROVE  Spec /\ FreeIO(HighFork(q)) => HungryToEating(q)
 <1>1. Inv /\ Hungry(q) /\ [Next]_vars => Hungry(q)' \/ Eating(q)'
   <2>. SUFFICES ASSUME Inv, Hungry(q), [Next]_vars PROVE Hungry(q)' \/ Eating(q)'
@@ -471,7 +471,7 @@ LEMMA HungryEat ==
   BY <1>1, <1>2, <1>3, <1>4, InvSpec, SpecNext, PTL DEF FreeIO, HungryToEating
 
 LEMMA EatRelease ==
-    ASSUME NEW f \in P, NEW q \in P
+    ASSUME NEW f, NEW q, f \in P, q \in P
     PROVE  Spec => EatingFrees(f, q)
 <1>1. Inv /\ HeldEat(f, q) /\ [Next]_vars => HeldEat(f, q)' \/ (f \in forks)'
   <2>. SUFFICES ASSUME Inv, HeldEat(f, q), [Next]_vars
@@ -495,7 +495,7 @@ LEMMA EatRelease ==
 \* A hungry philosopher who holds f as its low fork eventually frees f,
 \* provided that all forks ranked above f are free infinitely often.
 LEMMA HungryRelease ==
-    ASSUME NEW f \in P, NEW q \in P
+    ASSUME NEW f, NEW q, f \in P, q \in P
     PROVE  Spec /\ (\A g \in P : Rank(g) > Rank(f) => FreeIO(g)) => HungryFrees(f, q)
 <1>1. CASE f = LowFork(q)
   <2>1. HighFork(q) \in P /\ Rank(HighFork(q)) > Rank(f)
@@ -549,7 +549,7 @@ LEMMA HeldBy ==
   BY <1>3, <1>4
 
 LEMMA FreeStep ==
-    ASSUME NEW f \in P
+    ASSUME NEW f, f \in P
     PROVE  Spec /\ (\A g \in P : Rank(g) > Rank(f) => FreeIO(g)) => FreeIO(f)
 <1>1. Pred(f) \in P
   BY PredInP
@@ -619,7 +619,7 @@ LEMMA EatingIsEating == \A p \in P : Eating(p) => IsEating(p)
   BY <1>3, Zenon DEF Eating, IsEating
 
 THEOREM StarvationFreedom
-<1>. SUFFICES ASSUME NEW p \in P PROVE Spec => []<>IsEating(p)
+<1>. SUFFICES ASSUME NEW p, p \in P PROVE Spec => []<>IsEating(p)
   BY DEF NoStarvation
 <1>1. Spec => FreeIO(LowFork(p))
   BY AllFree, ForkFacts
