@@ -190,6 +190,10 @@ jobs:
             | map(select(has("proof")))
             # Failing on Linux
             | map(select(.path != "specifications/LoopInvariance/SumSequence.tla"))
+            # Bakery and LamportMutex exceed CI timeouts with Z3.
+            # https://github.com/tlaplus/tlapm/pull/347
+            | map(select(.path != "specifications/Bakery-Boulangerie/Bakery.tla"))
+            | map(select(.path != "specifications/lamport_mutex/LamportMutex_proofs.tla"))
             # Proofs with steps that carry no proof; --strict reports these as
             # incomplete (exit 11), so they are checked without it below.
             # Voting/PConProof: steps left open deliberately.
