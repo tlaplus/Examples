@@ -42,10 +42,10 @@ THEOREM Spec => Monotonicity
 (*          = SumFunctionOnSet(f, DOMAIN f)                                *)
 (*          = SumFunction(f).                                              *)
 (***************************************************************************)
-Sum(f) == FoldFunction(+, 0, f)
+Sum(f) == [g \in [Node -> Nat] |-> FoldFunction(+, 0, g)][f]
 
 LEMMA SumIsSumFunction ==
-  ASSUME NEW f
+  ASSUME NEW f \in [Node -> Nat]
   PROVE  Sum(f) = SumFunction(f)
   BY DEF Sum, FoldFunction, SumFunction, SumFunctionOnSet
 
