@@ -77,30 +77,6 @@
       ]
     },
     {
-      "path": "specifications/ewd998/EWD998ChanID_export.tla",
-      "features": [],
-      "models": [
-        {
-          "path": "specifications/ewd998/EWD998ChanID_export.cfg",
-          "runtime": "unknown",
-          "mode": "exhaustive search",
-          "result": "unknown"
-        }
-      ]
-    },
-    {
-      "path": "specifications/ewd998/EWD998ChanID_shiviz.tla",
-      "features": [],
-      "models": [
-        {
-          "path": "specifications/ewd998/EWD998ChanID_shiviz.cfg",
-          "runtime": "unknown",
-          "mode": "exhaustive search",
-          "result": "unknown"
-        }
-      ]
-    },
-    {
       "path": "specifications/ewd998/EWD998ChanTrace.tla",
       "features": [],
       "models": [

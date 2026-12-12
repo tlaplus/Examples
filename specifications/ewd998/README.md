@@ -45,10 +45,9 @@ inboxes. [EWD998ChanID.tla](./EWD998ChanID.tla) refines EWD998Chan.tla
 and replace natural numbers as node identifiers with hostnames
 (arbitrary strings actually). EWD998ChanID.tla also shows how to model
 [vector clocks](https://en.wikipedia.org/wiki/Vector_clock) in TLA+,
-which [EWD998ChanID_shiviz.tla](./EWD998ChanID_shiviz.tla) exploits to
+which can be used to
 visualize traces with [Shiviz](https://bestchai.bitbucket.io/shiviz/).
-The spec [EWD998ChanID_export.tla](./EWD998ChanID_export.tla)
-demonstrates how to export TLC traces to Json. Below is an animation of
+Below is an animation of
 the termination detection process for six nodes. It was created with
 [EWD998_anim.tla](./EWD998_anim.tla).
 
