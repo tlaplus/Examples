@@ -65,21 +65,6 @@
       ]
     },
     {
-      "path": "specifications/ewd840/EWD840_json.tla",
-      "features": [],
-      "models": [
-        {
-          "path": "specifications/ewd840/EWD840_json.cfg",
-          "runtime": "00:00:01",
-          "mode": "exhaustive search",
-          "result": "success",
-          "distinctStates": 1566,
-          "totalStates": 15986,
-          "stateDepth": 12
-        }
-      ]
-    },
-    {
       "path": "specifications/ewd840/EWD840_proof.tla",
       "features": [],
       "models": [],

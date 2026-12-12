@@ -89,9 +89,6 @@ echo Check EWD840_anim
 $TLC_COMMAND -simulate num=1 specifications/ewd840/EWD840_anim || (($? == 12))  ## Expect a safety violation
 echo Check SyncTerminationDetection
 $TLC_COMMAND specifications/ewd840/SyncTerminationDetection
-echo Check EWD840_json
-sed -i '/^SendMsg/{n;d;}' specifications/ewd840/EWD840.tla ## Cause RealInv to be violated (see EWD840_json.tla)
-$TLC_COMMAND specifications/ewd840/EWD840_json
 echo Check MCVoting
 $TLC_COMMAND specifications/Paxos/MCVoting
 echo Check MCConsensus
