@@ -75,7 +75,7 @@
           "mode": "exhaustive search",
           "result": "success",
           "distinctStates": 6962,
-          "totalStates": 318877,
+          "totalStates": 27727,
           "stateDepth": 15
         }
       ],
