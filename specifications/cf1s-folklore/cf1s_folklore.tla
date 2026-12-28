@@ -51,7 +51,7 @@ Faulty(i) ==
   /\ pc' = [ pc EXCEPT ![i] = "BYZ" ] 
   /\ nFaulty' = nFaulty + 1  
   /\ IF pc[i] = "V0" THEN nSnt0F' = nSnt0F + 1 ELSE nSnt0F' = nSnt0F
-  /\ IF pc[i] = "V1" THEN nSnt0F' = nSnt1F + 1 ELSE nSnt1F' = nSnt1F
+  /\ IF pc[i] = "V1" THEN nSnt1F' = nSnt1F + 1 ELSE nSnt1F' = nSnt1F
   /\ UNCHANGED << nSnt0, nSnt1, nRcvd0, nRcvd1 >>
   
 Propose(i) ==
