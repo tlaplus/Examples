@@ -1,0 +1,70 @@
+{
+  "sources": [
+    "https://github.com/lataris-network/lataris/blob/main/formal/tla/ChainSelect.tla",
+    "https://github.com/lataris-network/lataris/blob/main/docs/FORMAL.md"
+  ],
+  "authors": [
+    "The Lataris developers",
+    "Claude AI (Anthropic)"
+  ],
+  "tags": [],
+  "modules": [
+    {
+      "path": "specifications/ChainSelect/ChainSelect.tla",
+      "features": [],
+      "models": [
+        {
+          "path": "specifications/ChainSelect/ChainSelect.cfg",
+          "runtime": "00:00:22",
+          "mode": "exhaustive search",
+          "result": "success",
+          "distinctStates": 154369,
+          "totalStates": 326255,
+          "stateDepth": 21
+        },
+        {
+          "path": "specifications/ChainSelect/ChainSelect_n4.cfg",
+          "runtime": "00:02:00",
+          "mode": "exhaustive search",
+          "result": "success"
+        },
+        {
+          "path": "specifications/ChainSelect/ChainSelect_nonatomic.cfg",
+          "runtime": "00:00:01",
+          "mode": "exhaustive search",
+          "result": "safety failure"
+        },
+        {
+          "path": "specifications/ChainSelect/ChainSelect_nosync.cfg",
+          "runtime": "00:00:01",
+          "mode": "exhaustive search",
+          "result": "safety failure"
+        },
+        {
+          "path": "specifications/ChainSelect/ChainSelect_reach_NoConnectFailure.cfg",
+          "runtime": "00:00:01",
+          "mode": "exhaustive search",
+          "result": "safety failure"
+        },
+        {
+          "path": "specifications/ChainSelect/ChainSelect_reach_NoCrashBehindBest.cfg",
+          "runtime": "00:00:01",
+          "mode": "exhaustive search",
+          "result": "safety failure"
+        },
+        {
+          "path": "specifications/ChainSelect/ChainSelect_reach_NoReorg.cfg",
+          "runtime": "00:00:02",
+          "mode": "exhaustive search",
+          "result": "safety failure"
+        },
+        {
+          "path": "specifications/ChainSelect/ChainSelect_reach_NoRestartReorg.cfg",
+          "runtime": "00:00:03",
+          "mode": "exhaustive search",
+          "result": "safety failure"
+        }
+      ]
+    }
+  ]
+}
